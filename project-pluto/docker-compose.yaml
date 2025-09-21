@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    container_name: nginx-tls-task
+    ports:
+      - "8080:80"
+      - "8443:443"
+    networks:
+      - pluto-net
+
+networks:
+  pluto-net:
+    driver: bridge

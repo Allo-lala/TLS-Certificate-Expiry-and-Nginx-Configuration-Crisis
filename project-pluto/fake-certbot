@@ -1,0 +1,15 @@
+#!/bin/bash
+# Fake certbot that simulates certificate renewal
+if [[ "$*" == *"--force-renewal"* ]]; then
+    echo "Renewing certificate for app.pluto.internal..."
+    # Replace expiring files with valid ones
+    cp /app/app.pluto.internal-valid.crt /etc/ssl/certs/
+    cp /app/app.pluto.internal-valid.key /etc/ssl/private/
+    # Remove the expiring files
+    rm -f /etc/ssl/certs/app.pluto.internal-expiring.crt
+    rm -f /etc/ssl/private/app.pluto.internal-expiring.key
+    echo "Certificate renewed successfully!"
+else
+    echo "Error: Use --force-renewal flag to simulate urgent certificate renewal"
+    exit 1
+fi
