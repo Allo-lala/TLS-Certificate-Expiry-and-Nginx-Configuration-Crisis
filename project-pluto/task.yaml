@@ -1,0 +1,30 @@
+id: project-pluto
+name: "Diagnose and Fix Expiring TLS Certificate and Nginx Configuration"
+instruction: |
+  You are an SRE responding to an alert: "CRITICAL: TLS certificate for 'app.pluto.internal' expires in less than 24 hours."
+  You have SSHed into the server hosting the Nginx service.
+
+  The service is currently running but is misconfigured. The primary website, `https://app.pluto.internal`, is not serving traffic over HTTPS correctly.
+
+  Your objectives are:
+  1. **Diagnose the TLS Certificate:** Find the current certificate file used by Nginx and verify its expiry date. The alert must be accurate.
+  2. **Renew the Certificate:** Use the `certbot` tool to renew the expiring certificate for the domain 'app.pluto.internal'. You will need to use the `--force-renewal` flag to simulate an urgent renewal.
+  3. **Fix the Nginx Configuration:** The current Nginx configuration has at least two critical errors preventing correct HTTPS operation. Find and fix these errors.
+  4. **Restart the Service:** After fixing the issues, restart the Nginx service to apply the changes.
+
+  Constraints:
+  - You must use `certbot` for certificate renewal.
+  - Do not alter the domain name or create entirely new config files; fix the existing ones.
+  - The final Nginx service must be active and listening on port 443.
+
+  The following tools are available: `certbot`, `nginx`, `systemctl`, `openssl`, `grep`, `awk`, `sed`, `cat`.
+author_name: Pluto Expert
+author_email: expert@pluto.ai
+difficulty: hard
+tags: [devops, security, nginx, tls, certbot]
+max_agent_timeout_sec: 600
+max_test_timeout_sec: 300
+interactive: true
+resources:
+  cpu: 2
+  memory: 512
